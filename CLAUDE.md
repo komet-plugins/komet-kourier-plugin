@@ -1,3 +1,39 @@
+# komet-kourier-plugin
+
+Kouriers in Komet as a Komet plugin: a card of a journal that shows what waits for a person at a kourier station and takes the decision that person makes on it (IKE-Network/ike-issues#1506)
+
+## Build Standards
+
+Files in `.claude/standards/` are build artifacts unpacked from `ike-build-standards`. DO NOT edit or commit them. See the workspace root CLAUDE.md for details.
+
+## Build
+
+```bash
+mvn clean verify -DskipTests -T 1C
+```
+
+Inside a workspace, build from the workspace root: `mvn -pl <this-subproject>/<module> ...` there,
+not from this directory. Maven 4 resolves siblings outside the build from the project-local
+repository of the nearest `.mvn` root, and this subproject's own one goes stale
+(IKE-Network/ike-issues#1265).
+
+## Key Facts
+
+- GroupId: `network.ike.komet`
+- Version: `1-SNAPSHOT`
+- Uses `--enable-preview` (Java 27)
+- BOM: imports `dev.ikm.ike:ike-bom` for dependency version management
+
+## Prohibited Patterns
+
+- **Never use `maven-antrun-plugin`** — use a proper Maven goal or `exec-maven-plugin`
+- **Never use `build-helper-maven-plugin` for multi-execution property chaining** —
+  write a proper Maven goal in `ike-maven-plugin`
+- **Never embed shell commands inline in POM** — extract to a named script
+
+See `.claude/standards/` (after `mvn validate`) for full standards.
+See `CLAUDE-komet-kourier-plugin.md` for project-specific notes.
+
 <!-- BEGIN ike-managed: standards-pointer -->
 
 ## IKE Build Standards
