@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.1.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.1.0 https://maven.apache.org/xsd/maven-4.1.0.xsd">
+    <modelVersion>4.1.0</modelVersion>
+
+    <parent>
+        <groupId>network.ike.platform</groupId>
+        <artifactId>ike-parent</artifactId>
+        <version>246</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>network.ike.komet</groupId>
+    <artifactId>komet-kourier-plugin</artifactId>
+    <version>1-SNAPSHOT</version>
+    <packaging>jar</packaging>
+
+    <name>Komet Kourier Plugin</name>
+    <description>
+        Kouriers in Komet: a card of a journal that shows what waits for a person at a kourier
+        station and takes the person's decision on it (IKE-Network/ike-issues#1506).
+    </description>
+    <url>https://ike.network/komet-kourier-plugin/</url>
+    <inceptionYear>2026</inceptionYear>
+
+    <licenses>
+        <license>
+            <name>Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
+    <organization>
+        <name>IKE Network</name>
+        <url>https://ike.network</url>
+    </organization>
+
+    <scm>
+        <connection>scm:git:https://github.com/komet-plugins/komet-kourier-plugin.git</connection>
+        <developerConnection>scm:git:git@github.com:komet-plugins/komet-kourier-plugin.git</developerConnection>
+        <url>https://github.com/komet-plugins/komet-kourier-plugin</url>
+        <tag>HEAD</tag>
+    </scm>
+
+    <!-- Required: ike-parent's enforcer fails an inheriting project whose effective site URL still
+         starts with https://ike.network/ike-platform/ while its groupId is not network.ike.platform. -->
+    <distributionManagement>
+        <site>
+            <id>ike-site</id>
+            <url>https://ike.network/komet-kourier-plugin/</url>
+        </site>
+    </distributionManagement>
+
+    <properties>
+        <!-- Main-line Komet BOM; manages the Komet, tinkar-core and JavaFX versions. Matches ike-komet-wsr. -->
+        <komet-bom.version>3.0.12-SNAPSHOT</komet-bom.version>
+        <java.version>27</java.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>dev.ikm.komet</groupId>
+                <artifactId>komet-bom</artifactId>
+                <version>3.0.12-SNAPSHOT</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+</project>
